@@ -1,0 +1,18 @@
+services:
+  - type: web_service
+    name: bug-tracking-backend
+    env: node
+    branch: main
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm run start
+    plan: free
+    envVars:
+      - key: JWT_SECRET
+        fromSecret: jwt_secret
+      - key: MONGODB_URI
+        fromSecret: mongodb_uri
+      - key: DATASET_URL
+        fromSecret: dataset_url
+      - key: PORT
+        value: "10000"
